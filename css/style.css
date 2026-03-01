@@ -1,0 +1,37 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #fffafc;
+}
+
+.hero {
+    height: 420px;
+    background-image: url("../assets/dashboard%20flatshoes.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d99e9e;
+}
+
+.dashboard {
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: scale(1.05);
+}
+
+footer {
+    margin-top: 50px;
+}
+
+.bg-pink { background-color: #ffd6e7 !important; }
+.navbar-brand { letter-spacing: 1px; }
+.card.dashboard-card { border: none; }
+.card img { object-fit: cover; height: 220px; }
+.lead { color: #5a3b3b; }
+.btn-outline-dark { border-color: #3a2a2a; color: #3a2a2a; }
+.btn-outline-dark:hover { background: #3a2a2a; color: #fff; }
