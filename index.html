@@ -13,17 +13,30 @@
 </head>
 <body>
     <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-light bg-pink shadow-sm">
+    <nav class="navbar navbar-expand-lg navbar-light bg-pink shadow-sm" id="navbar">
         <div class="container">
             <a class="navbar-brand text-dark fw-bold" href="#">FLATSHEZ</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#products">Produk</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Tentang</a></li>
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-sm btn-outline-dark" id="themeToggle" title="Toggle Dark Mode">
+                            <i class="bi bi-moon"></i> Dark Mode
+                        </button>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <button class="btn btn-sm btn-outline-dark position-relative" data-bs-toggle="modal" data-bs-target="#cartModal" title="Lihat Keranjang">
+                            <i class="bi bi-cart3"></i> Keranjang
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cartBadge" style="display: none;">
+                                0
+                            </span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -33,7 +46,7 @@
     <header id="home" class="hero d-flex align-items-center text-center text-dark">
         <div class="container">
             <h1 class="display-5 fw-bold" style="color: #e9e6e6;">Toko Flatshoes Wanita</h1>
-            <p class="lead" style="color: #f4d6d6;">Sistem sederhana untuk mengelola produk flatshoes wanita — tambah, lihat, dan kelola stok dengan mudah.</p>
+            <p class="lead" style="color: #a37373;">Tampil cantik dimulai dari sini, Flatshez make your day--</p>
             <a href="#products" class="btn btn-dark mt-3">Lihat Produk</a>
         </div>
     </header>
@@ -74,35 +87,44 @@
         <h3 class="mb-4">Daftar Produk</h3>
         <div class="row">
             <div class="col-md-4">
-                <div class="card mb-4">
+                <div class="card mb-4" data-product-id="1">
                     <img src="assets/flatshoes 1.jpg" class="card-img-top" alt="Product 1">
                     <div class="card-body">
                         <h5 class="card-title">Flatshoes Elegan</h5>
                         <p class="card-text">Harga: Rp 250.000</p>
-                        <p class="card-text">Stok: 25</p>
-                        <button class="btn btn-outline-dark">Detail</button>
+                        <p class="card-text">Stok: <span class="stock-display">25</span></p>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-warning btn-sm buy-btn" data-product-id="1">Beli</button>
+                            <button class="btn btn-outline-primary btn-sm add-to-cart-btn" data-product-id="1">Tambah ke Keranjang</button>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card mb-4">
+                <div class="card mb-4" data-product-id="2">
                     <img src="assets/flatshoes 2.jpg" class="card-img-top" alt="Product 2">
                     <div class="card-body">
                         <h5 class="card-title">Flatshoes Casual</h5>
                         <p class="card-text">Harga: Rp 220.000</p>
-                        <p class="card-text">Stok: 12</p>
-                        <button class="btn btn-outline-dark">Detail</button>
+                        <p class="card-text">Stok: <span class="stock-display">12</span></p>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-warning btn-sm buy-btn" data-product-id="2">Beli</button>
+                            <button class="btn btn-outline-primary btn-sm add-to-cart-btn" data-product-id="2">Tambah ke Keranjang</button>
+                        </div>
                     </div>
                 </div>
             </div>
             <div class="col-md-4">
-                <div class="card mb-4">
+                <div class="card mb-4" data-product-id="3">
                     <img src="assets/flatshoes 3.jpg" class="card-img-top" alt="Product 3">
                     <div class="card-body">
                         <h5 class="card-title">Flatshoes Premium</h5>
                         <p class="card-text">Harga: Rp 300.000</p>
-                        <p class="card-text">Stok: 8</p>
-                        <button class="btn btn-outline-dark">Detail</button>
+                        <p class="card-text">Stok: <span class="stock-display">8</span></p>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-warning btn-sm buy-btn" data-product-id="3">Beli</button>
+                            <button class="btn btn-outline-primary btn-sm add-to-cart-btn" data-product-id="3">Tambah ke Keranjang</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -158,6 +180,27 @@
     <!-- Footer -->
     <footer id="contact" class="bg-dark text-white text-center py-3">© 2026 FLATSHEZ — Toko Flatshoes Wanita</footer>
 
+    <!-- Modal Keranjang/Wishlist -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">Keranjang / Wishlist</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cartItemsList">
+                        <p class="text-center text-muted">Keranjang kosong</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>
