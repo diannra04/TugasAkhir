@@ -1,3 +1,13 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
+    header('Location: login.php');
+    exit;
+}
+
+$username = htmlspecialchars($_SESSION['username']);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -24,6 +34,8 @@
                     <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#products">Produk</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Tentang</a></li>
+                    <li class="nav-item ms-2"><span class="nav-link text-dark">Halo, <?= $username ?></span></li>
+                    <li class="nav-item ms-2"><a class="btn btn-outline-danger btn-sm" href="controller/logout.php">Logout</a></li>
                     <li class="nav-item ms-2">
                         <button class="btn btn-sm btn-outline-dark" id="themeToggle" title="Toggle Dark Mode">
                             <i class="bi bi-moon"></i> Dark Mode
